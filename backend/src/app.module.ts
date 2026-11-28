@@ -1,9 +1,6 @@
 import { Module } from '@nestjs/common';
-import { AuthController, PROVIDER } from './auth.controller.js';
-import { discoverProvider } from './oidc.js';
+import { AuthModule } from './auth/auth.module.js';
+import { SessionModule } from './session/session.module.js';
 
-@Module({
-  controllers: [AuthController],
-  providers: [{ provide: PROVIDER, useFactory: discoverProvider }],
-})
+@Module({ imports: [AuthModule, SessionModule] })
 export class AppModule {}

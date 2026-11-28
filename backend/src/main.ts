@@ -3,7 +3,7 @@ import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import session from 'express-session';
 import { AppModule } from './app.module.js';
-import { env } from './oidc.js';
+import { env } from './auth/oidc.provider.js';
 
 loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)));
 const app = await NestFactory.create(AppModule);
