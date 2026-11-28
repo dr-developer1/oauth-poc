@@ -55,6 +55,8 @@ Wait for discovery again, restart the two host processes as above, and use a new
 
 ## Flow
 
+New to the flow? Start with the [step-by-step login walkthrough](LOGIN-FLOW.md). It explains why the callback URL uses port `5173`, how Vite forwards it to NestJS on port `3000`, and how the one-time code, tokens, and `poc.sid` session cookie move through the login.
+
 ```mermaid
 sequenceDiagram
     participant B as Browser / Vue
