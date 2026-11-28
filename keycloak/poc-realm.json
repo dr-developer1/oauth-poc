@@ -1,0 +1,37 @@
+{
+  "realm": "poc",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "payment-poc-backend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5173/auth/callback"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "use.refresh.tokens": "false"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "patient1",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Patient",
+      "email": "patient1@example.test",
+      "emailVerified": true,
+      "requiredActions": [],
+      "credentials": [
+        { "type": "password", "value": "${POC_USER_PASSWORD}", "temporary": false }
+      ]
+    }
+  ]
+}

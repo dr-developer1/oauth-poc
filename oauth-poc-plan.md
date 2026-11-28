@@ -40,6 +40,7 @@ Provide a realm import file, loaded at startup with `--import-realm`:
   - OpenID Connect, client authentication ON (confidential)
   - Standard flow ON; implicit flow and direct access grants OFF
   - PKCE required, method S256
+  - Refresh-token issuance disabled for this client in the automated realm import (`use.refresh.tokens: "false"`). Verify that the code exchange response contains no refresh token; report only presence or absence, never token values.
   - Valid redirect URI: exactly the one in section 4
   - A local-only dummy client secret
 - One fake user: `patient1`, enabled, with a non-temporary dummy password, first name, last name, verified fake email, and no required actions
